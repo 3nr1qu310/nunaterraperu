@@ -4,63 +4,61 @@ import { supabase } from '@/lib/supabase';
 export const prerender = false;
 
 // ─────────────────────────────────────────────────────────────────
-// MIME email builder — no external dependencies
-// ─────────────────────────────────────────────────────────────────
-
-function mimeB64(str: string): string {
-  // encode UTF-8 string to base64 for MIME header
-  const bytes = new TextEncoder().encode(str);
-  let binary = '';
-  bytes.forEach((b) => (binary += String.fromCharCode(b)));
-  return btoa(binary);
-}
-
-function mimeSubject(str: string): string {
-  return `=?UTF-8?B?${mimeB64(str)}?=`;
-}
-
-function buildRaw(
-  from: string,
-  fromName: string,
-  to: string,
-  subject: string,
-  html: string,
-): string {
-  return [
-    `MIME-Version: 1.0`,
-    `From: ${fromName} <${from}>`,
-    `To: ${to}`,
-    `Subject: ${mimeSubject(subject)}`,
-    `Content-Type: text/html; charset=utf-8`,
-    ``,
-    html,
-  ].join('\r\n');
-}
-
-function toStream(raw: string): ReadableStream {
-  const bytes = new TextEncoder().encode(raw);
-  return new ReadableStream({
-    start(ctrl) {
-      ctrl.enqueue(bytes);
-      ctrl.close();
-    },
-  });
-}
-
-// ─────────────────────────────────────────────────────────────────
-// Email templates
+// Email sending via Resend API (https://resend.com)
+// API key: Cloudflare Pages → Settings → Variables and Secrets → RESEND_API_KEY
 // ─────────────────────────────────────────────────────────────────
 
 const FROM_ADDR = 'info@nunaterraperu.com';
 const FROM_NAME = 'Nuna Terra Perú';
 const NOTIFY_TO = 'info@nunaterraperu.com';
 
+function escapeHtml(val: unknown): string {
+  return String(val ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+interface ResendEmail {
+  to: string;
+  subject: string;
+  html: string;
+  replyTo?: string;
+}
+
+async function sendViaResend(apiKey: string, email: ResendEmail): Promise<void> {
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      from: `${FROM_NAME} <${FROM_ADDR}>`,
+      to: [email.to],
+      subject: email.subject,
+      html: email.html,
+      ...(email.replyTo ? { reply_to: [email.replyTo] } : {}),
+    }),
+  });
+
+  if (!res.ok) {
+    const detail = await res.text().catch(() => '');
+    throw new Error(`Resend ${res.status}: ${detail}`);
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────
+// Email templates
+// ─────────────────────────────────────────────────────────────────
+
 function notificationHtml(d: Record<string, unknown>): string {
   const row = (label: string, val: unknown) =>
     val
       ? `<tr>
            <td style="padding:8px 12px;font-weight:600;color:#5A3E2B;white-space:nowrap;border-bottom:1px solid #f0e9df">${label}</td>
-           <td style="padding:8px 12px;border-bottom:1px solid #f0e9df">${val}</td>
+           <td style="padding:8px 12px;border-bottom:1px solid #f0e9df">${escapeHtml(val)}</td>
          </tr>`
       : '';
 
@@ -98,7 +96,7 @@ function autoReplyHtml(name: string): string {
     <h1 style="margin:6px 0 0;color:#F7F1E7;font-size:1.5rem;font-weight:700">Recibimos tu solicitud ✓</h1>
   </div>
   <div style="padding:32px">
-    <p style="margin:0 0 14px;font-size:1rem;line-height:1.7">Hola <strong>${name}</strong>,</p>
+    <p style="margin:0 0 14px;font-size:1rem;line-height:1.7">Hola <strong>${escapeHtml(name)}</strong>,</p>
     <p style="margin:0 0 14px;font-size:.95rem;line-height:1.7;color:rgba(37,37,37,.8)">
       Gracias por escribirnos. Hemos recibido tu solicitud de viaje y uno de nuestros especialistas
       la revisará a la brevedad.
@@ -161,55 +159,41 @@ export const POST: APIRoute = async ({ request, locals }) => {
       if (error) console.error('[leads] Supabase:', error.message);
     }
 
-    // ── 2. Send emails via Cloudflare Email Workers ──────────────
-    // Binding name "SEND_EMAIL" configured in Cloudflare Pages dashboard
-    // Cloudflare Dashboard → Pages → Settings → Functions → Email bindings
+    // ── 2. Send emails via Resend ─────────────────────────────────
     const cfEnv = ((locals as unknown) as {
-      runtime?: { env?: Record<string, unknown> };
+      runtime?: { env?: Record<string, string | undefined> };
     })?.runtime?.env ?? {};
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const sendEmailBinding = cfEnv.SEND_EMAIL as { send: (msg: any) => Promise<void> } | undefined;
+    const apiKey = cfEnv.RESEND_API_KEY || import.meta.env.RESEND_API_KEY;
 
-    if (sendEmailBinding) {
-      try {
-        // Dynamic import keeps cloudflare:email external in the bundle
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const { EmailMessage } = (await import('cloudflare:email')) as { EmailMessage: any };
+    if (apiKey) {
+      // Notification to the team; auto-reply to the client if they left an email
+      const emailTasks: Promise<void>[] = [
+        sendViaResend(apiKey, {
+          to: NOTIFY_TO,
+          subject: `Nueva solicitud — ${body.full_name}`,
+          html: notificationHtml(body),
+          replyTo: body.email || undefined,
+        }),
+      ];
 
-        const emailTasks: Promise<void>[] = [];
-
-        // Notification to the team
+      if (body.email) {
         emailTasks.push(
-          sendEmailBinding.send(
-            new EmailMessage(
-              FROM_ADDR,
-              NOTIFY_TO,
-              toStream(buildRaw(FROM_ADDR, FROM_NAME, NOTIFY_TO, `Nueva solicitud — ${body.full_name}`, notificationHtml(body))),
-            ),
-          ),
+          sendViaResend(apiKey, {
+            to: body.email,
+            subject: 'Recibimos tu solicitud — Nuna Terra Perú',
+            html: autoReplyHtml(body.full_name),
+          }),
         );
+      }
 
-        // Auto-reply to the client
-        if (body.email) {
-          emailTasks.push(
-            sendEmailBinding.send(
-              new EmailMessage(
-                FROM_ADDR,
-                body.email,
-                toStream(buildRaw(FROM_ADDR, FROM_NAME, body.email, 'Recibimos tu solicitud — Nuna Terra Perú', autoReplyHtml(body.full_name))),
-              ),
-            ),
-          );
-        }
-
-        await Promise.allSettled(emailTasks);
-      } catch (emailErr) {
-        // Email failure should never block the lead from being saved
-        console.error('[leads] Email error:', emailErr);
+      // Email failure should never block the lead from being saved
+      const results = await Promise.allSettled(emailTasks);
+      for (const r of results) {
+        if (r.status === 'rejected') console.error('[leads] Email error:', r.reason);
       }
     } else {
-      console.warn('[leads] SEND_EMAIL binding not configured — emails skipped.');
+      console.warn('[leads] RESEND_API_KEY not configured — emails skipped.');
     }
 
     return new Response(
