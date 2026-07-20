@@ -1,5 +1,4 @@
 import type { APIRoute } from 'astro';
-import { supabase } from '@/lib/supabase';
 
 export const prerender = false;
 
@@ -137,63 +136,47 @@ export const POST: APIRoute = async ({ request, locals }) => {
       );
     }
 
-    // ── 1. Save lead to Supabase ──────────────────────────────────
-    const payload = {
-      full_name:             body.full_name,
-      email:                 body.email || null,
-      phone:                 body.phone,
-      country:               body.country || null,
-      interest_type:         body.interest_type || 'general_question',
-      destinations_interest: body.destinations_interest ? [body.destinations_interest] : [],
-      travel_date:           body.travel_date || null,
-      number_of_people:      body.number_of_people ? Number(body.number_of_people) : null,
-      duration_range:        body.duration_range || null,
-      travel_style:          body.travel_style || null,
-      message:               body.message || null,
-      source:                body.source || 'contact_page',
-      status:                'new',
-    };
-
-    if (supabase) {
-      const { error } = await supabase.from('leads').insert(payload);
-      if (error) console.error('[leads] Supabase:', error.message);
-    }
-
-    // ── 2. Send emails via Resend ─────────────────────────────────
+    // ── Send emails via Resend ────────────────────────────────────
     const cfEnv = ((locals as unknown) as {
       runtime?: { env?: Record<string, string | undefined> };
     })?.runtime?.env ?? {};
 
     const apiKey = cfEnv.RESEND_API_KEY || import.meta.env.RESEND_API_KEY;
 
-    if (apiKey) {
-      // Notification to the team; auto-reply to the client if they left an email
-      const emailTasks: Promise<void>[] = [
-        sendViaResend(apiKey, {
-          to: NOTIFY_TO,
-          subject: `Nueva solicitud — ${body.full_name}`,
-          html: notificationHtml(body),
-          replyTo: body.email || undefined,
-        }),
-      ];
+    if (!apiKey) {
+      console.error('[leads] RESEND_API_KEY not configured — email not sent.');
+      return new Response(
+        JSON.stringify({ ok: false, message: 'No se pudo enviar la consulta.' }),
+        { status: 500 },
+      );
+    }
 
-      if (body.email) {
-        emailTasks.push(
-          sendViaResend(apiKey, {
-            to: body.email,
-            subject: 'Recibimos tu solicitud — Nuna Terra Perú',
-            html: autoReplyHtml(body.full_name),
-          }),
-        );
-      }
+    // Notification to the team is required; auto-reply to the client is best-effort
+    try {
+      await sendViaResend(apiKey, {
+        to: NOTIFY_TO,
+        subject: `Nueva solicitud — ${body.full_name}`,
+        html: notificationHtml(body),
+        replyTo: body.email || undefined,
+      });
+    } catch (notifyErr) {
+      console.error('[leads] Notification email failed:', notifyErr);
+      return new Response(
+        JSON.stringify({ ok: false, message: 'No se pudo enviar la consulta.' }),
+        { status: 500 },
+      );
+    }
 
-      // Email failure should never block the lead from being saved
-      const results = await Promise.allSettled(emailTasks);
-      for (const r of results) {
-        if (r.status === 'rejected') console.error('[leads] Email error:', r.reason);
+    if (body.email) {
+      try {
+        await sendViaResend(apiKey, {
+          to: body.email,
+          subject: 'Recibimos tu solicitud — Nuna Terra Perú',
+          html: autoReplyHtml(body.full_name),
+        });
+      } catch (replyErr) {
+        console.error('[leads] Auto-reply email failed:', replyErr);
       }
-    } else {
-      console.warn('[leads] RESEND_API_KEY not configured — emails skipped.');
     }
 
     return new Response(
