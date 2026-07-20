@@ -26,6 +26,17 @@ interface ResendEmail {
   replyTo?: string;
 }
 
+async function getResendApiKey(): Promise<string | undefined> {
+  try {
+    // Cloudflare Workers runtime — Astro.locals.runtime was removed in @astrojs/cloudflare 13
+    const { env } = (await import('cloudflare:workers')) as { env: Record<string, string | undefined> };
+    if (env?.RESEND_API_KEY) return env.RESEND_API_KEY;
+  } catch {
+    // not running under the Cloudflare Workers runtime (e.g. local `astro dev` without wrangler)
+  }
+  return import.meta.env.RESEND_API_KEY;
+}
+
 async function sendViaResend(apiKey: string, email: ResendEmail): Promise<void> {
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -125,7 +136,7 @@ function autoReplyHtml(name: string): string {
 // POST /api/leads
 // ─────────────────────────────────────────────────────────────────
 
-export const POST: APIRoute = async ({ request, locals }) => {
+export const POST: APIRoute = async ({ request }) => {
   try {
     const body = await request.json();
 
@@ -137,11 +148,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     }
 
     // ── Send emails via Resend ────────────────────────────────────
-    const cfEnv = ((locals as unknown) as {
-      runtime?: { env?: Record<string, string | undefined> };
-    })?.runtime?.env ?? {};
-
-    const apiKey = cfEnv.RESEND_API_KEY || import.meta.env.RESEND_API_KEY;
+    const apiKey = await getResendApiKey();
 
     if (!apiKey) {
       console.error('[leads] RESEND_API_KEY not configured — email not sent.');

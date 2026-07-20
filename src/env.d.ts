@@ -7,3 +7,9 @@ declare module 'cloudflare:email' {
     constructor(from: string, to: string, raw: ReadableStream);
   }
 }
+
+// Cloudflare Workers runtime bindings/env — cloudflare:workers module types
+// (available at runtime in CF Workers; no package needed)
+declare module 'cloudflare:workers' {
+  export const env: Record<string, string | undefined>;
+}
