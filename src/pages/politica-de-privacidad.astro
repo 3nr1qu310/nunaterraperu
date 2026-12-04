@@ -1,77 +1,117 @@
 ---
 import LegalLayout from '@/components/layout/LegalLayout.astro';
+import { site } from '@/lib/site';
+
+const L = site.legal;
 
 const sections = [
   {
-    heading: 'Responsable del tratamiento',
+    heading: 'Titular del banco de datos personales',
     paragraphs: [
-      'Nuna Terra Perú, agencia de viajes con sede en Cusco, Perú, es responsable del tratamiento de los datos personales que nos proporcionas a través de este sitio web, WhatsApp, correo electrónico o redes sociales.',
-      'Esta política se elabora en cumplimiento de la Ley N.º 29733 — Ley de Protección de Datos Personales del Perú y su reglamento.',
+      `${L.businessName} (nombre comercial ${L.tradeName}), con RUC N.° ${L.ruc} y domicilio en ${L.address}, es titular del banco de datos personales y responsable del tratamiento de los datos que nos proporcionas.`,
+      'Esta política se elabora en cumplimiento de la Ley N.° 29733, Ley de Protección de Datos Personales, y su Reglamento, aprobado por Decreto Supremo N.° 016-2024-JUS.',
     ],
   },
   {
-    heading: 'Datos que recopilamos',
-    paragraphs: [
-      'Solo recopilamos los datos necesarios para atender tu consulta y organizar tu viaje:',
-    ],
+    heading: 'Datos que recabamos',
+    paragraphs: ['Solo recabamos los datos necesarios para atender tu consulta y organizar tu viaje:'],
     items: [
       'Datos de contacto: nombre, correo electrónico, teléfono / WhatsApp y país.',
       'Datos del viaje: fechas tentativas, destinos de interés, número de viajeros y preferencias.',
-      'Datos necesarios para reservar servicios de terceros: nombre completo y número de documento (solo cuando confirmas una reserva).',
+      'Datos para reservar servicios de terceros: nombre completo, número y tipo de documento, nacionalidad y fecha de nacimiento (solo al confirmar una reserva).',
+      'Datos de facturación: RUC o documento, razón social y domicilio, cuando solicitas factura.',
+      'Datos de salud o alimentación (alergias, condiciones médicas), solo si los informas para tu seguridad y con tu consentimiento expreso.',
       'Datos técnicos básicos de navegación (tipo de dispositivo, páginas visitadas) con fines estadísticos.',
     ],
   },
   {
-    heading: 'Finalidad del tratamiento',
+    heading: 'Cómo recabamos tus datos',
     items: [
-      'Responder consultas y enviar cotizaciones solicitadas.',
-      'Gestionar reservas, pagos y la operación de los servicios contratados.',
-      'Enviar información sobre tu viaje (confirmaciones, recordatorios, indicaciones).',
-      'Con tu consentimiento, enviarte novedades y promociones de Nuna Terra Perú.',
+      'Formularios del sitio web (contacto, cotización).',
+      'Mensajes de WhatsApp.',
+      'Correo electrónico.',
+      'Libro de Reclamaciones virtual.',
+    ],
+  },
+  {
+    heading: 'Finalidades del tratamiento',
+    items: [
+      'Responder consultas y enviar las cotizaciones solicitadas.',
+      'Gestionar reservas, pagos, comprobantes y la operación de los servicios contratados.',
+      'Enviar información de tu viaje (confirmaciones, recordatorios, indicaciones).',
+      'Atender quejas y reclamos registrados en el Libro de Reclamaciones.',
       'Cumplir obligaciones legales, contables y tributarias.',
+      'Con tu consentimiento, enviarte novedades y promociones. Esta finalidad es opcional y puedes oponerte en cualquier momento.',
     ],
   },
   {
-    heading: 'Base legal y consentimiento',
+    heading: 'Consentimiento y base legal',
     paragraphs: [
-      'Tratamos tus datos sobre la base de tu consentimiento (al enviar un formulario o escribirnos), de la ejecución de la relación contractual cuando reservas un servicio, y del cumplimiento de obligaciones legales.',
-      'Puedes retirar tu consentimiento para comunicaciones comerciales en cualquier momento escribiéndonos.',
+      'Tratamos tus datos sobre la base de tu consentimiento libre, previo, expreso, informado e inequívoco (al enviar un formulario o escribirnos), de la ejecución de la relación contractual cuando reservas un servicio y del cumplimiento de obligaciones legales.',
+      'Puedes revocar tu consentimiento en cualquier momento escribiéndonos, sin efectos retroactivos.',
     ],
   },
   {
-    heading: 'Almacenamiento y plazo de conservación',
+    heading: 'Almacenamiento y flujo transfronterizo',
     paragraphs: [
-      'Tus datos se almacenan en plataformas seguras de proveedores de servicios en la nube que cumplen estándares internacionales de seguridad. Conservamos los datos mientras exista una relación activa contigo y, después, solo por los plazos exigidos por la normativa peruana.',
+      'Tus datos se almacenan en plataformas de proveedores tecnológicos que cumplen estándares internacionales de seguridad:',
+    ],
+    items: [
+      'Cloudflare: alojamiento y distribución del sitio web.',
+      'Resend: envío de correos electrónicos transaccionales.',
+      'Supabase: base de datos.',
+    ],
+  },
+  {
+    heading: 'Transferencia internacional de datos',
+    paragraphs: [
+      'Algunos de estos proveedores operan servidores fuera del Perú, por lo que tus datos pueden ser objeto de flujo transfronterizo. Te informamos de ello y, al aceptar esta política, consientes dicha transferencia. Exigimos a nuestros proveedores un nivel adecuado de protección conforme a la normativa peruana.',
+    ],
+  },
+  {
+    heading: 'Plazo de conservación',
+    paragraphs: [
+      'Conservamos tus datos mientras exista una relación activa contigo y, después, solo por los plazos exigidos por la normativa tributaria, contable y de protección al consumidor, o hasta que solicites su cancelación cuando proceda. Vencido el plazo, los datos se eliminan o anonimizan.',
+    ],
+  },
+  {
+    heading: 'Cómo protegemos tus datos',
+    items: [
+      'Conexiones cifradas mediante HTTPS/TLS.',
+      'Control de acceso y principio de mínimo privilegio: solo el personal que lo necesita accede a los datos.',
+      'Cifrado en reposo provisto por nuestros proveedores de infraestructura.',
+      'Compromiso de confidencialidad del personal que trata datos personales.',
     ],
   },
   {
     heading: 'Con quién compartimos tus datos',
     paragraphs: [
-      'No vendemos ni alquilamos tus datos personales. Solo los compartimos cuando es necesario para operar tu viaje:',
+      'No vendemos ni alquilamos tus datos personales. Solo compartimos lo estrictamente necesario cuando hace falta para operar tu viaje:',
     ],
     items: [
-      'Proveedores turísticos involucrados en tu itinerario (hoteles, transportes, operadores, boleterías oficiales).',
-      'Proveedores tecnológicos que dan soporte a nuestro sitio y comunicaciones (alojamiento web, base de datos, mensajería).',
-      'Autoridades competentes cuando exista obligación legal.',
+      'Operadores turísticos, hoteles, empresas de transporte y boleterías oficiales involucradas en tu itinerario.',
+      'Entidades estatales (por ejemplo, SUNAT, Ministerio de Cultura, INDECOPI) cuando exista obligación legal o un trámite lo requiera.',
+      'Proveedores tecnológicos que dan soporte a nuestro sitio y comunicaciones, que actúan por nuestra cuenta.',
+    ],
+  },
+  {
+    heading: 'Menores de edad',
+    paragraphs: [
+      'Solo tratamos datos de menores de edad cuando son necesarios para contratar el viaje y siempre a través de su padre, madre o representante legal, cuyo consentimiento recabamos previamente.',
+    ],
+  },
+  {
+    heading: 'Tus derechos (ARCO)',
+    paragraphs: [
+      'Conforme a la Ley N.° 29733 y su Reglamento, puedes ejercer tus derechos de información, acceso, rectificación, cancelación y oposición, así como revocar tu consentimiento.',
+      `Para ejercerlos, escríbenos a ${site.email} indicando tu nombre completo, copia de tu documento de identidad, el derecho que deseas ejercer y un medio de contacto. Responderemos dentro de los plazos establecidos por el Reglamento.`,
+      'Si consideras que no atendimos tu solicitud, puedes acudir a la Autoridad Nacional de Protección de Datos Personales del Ministerio de Justicia y Derechos Humanos (MINJUSDH) para presentar una reclamación.',
     ],
   },
   {
     heading: 'Cookies y tecnologías similares',
     paragraphs: [
       'Este sitio utiliza cookies técnicas necesarias para su funcionamiento y, eventualmente, cookies estadísticas para entender cómo se usa el sitio y mejorar la experiencia. Puedes configurar tu navegador para bloquear o eliminar cookies; algunas funciones podrían verse afectadas.',
-    ],
-  },
-  {
-    heading: 'Tus derechos (ARCO)',
-    paragraphs: [
-      'Conforme a la Ley N.º 29733, puedes ejercer en cualquier momento tus derechos de Acceso, Rectificación, Cancelación y Oposición sobre tus datos personales, así como el derecho a revocar tu consentimiento.',
-      'Para ejercerlos, escríbenos a info@nunaterraperu.com indicando tu nombre, el derecho que deseas ejercer y un medio de contacto. Responderemos dentro de los plazos legales.',
-    ],
-  },
-  {
-    heading: 'Seguridad de la información',
-    paragraphs: [
-      'Aplicamos medidas técnicas y organizativas razonables para proteger tus datos contra acceso no autorizado, pérdida o alteración: conexiones cifradas (HTTPS), accesos restringidos y proveedores con certificaciones de seguridad.',
     ],
   },
   {
@@ -85,10 +125,10 @@ const sections = [
 
 <LegalLayout
   metaTitle="Política de privacidad | Nuna Terra Perú"
-  description="Política de privacidad de Nuna Terra Perú: qué datos recopilamos, con qué finalidad, con quién los compartimos y cómo ejercer tus derechos."
+  description="Política de privacidad y protección de datos personales de Nuna Terra Perú (LENDAN S.A.C.): datos que recabamos, finalidades, seguridad y derechos ARCO."
   eyebrow="Información legal"
-  title="Política de privacidad"
-  updatedLabel="Última actualización: junio de 2026"
+  title="Política de privacidad y protección de datos personales"
+  updatedLabel="Última actualización: diciembre de 2026"
   sections={sections}
   contactHeading="¿Dudas sobre tus datos personales?"
   contactText="Escríbenos para ejercer tus derechos o resolver cualquier consulta sobre privacidad."

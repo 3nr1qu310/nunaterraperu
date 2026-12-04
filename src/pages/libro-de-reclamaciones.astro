@@ -1,0 +1,510 @@
+---
+import BaseLayout from '@/components/layout/BaseLayout.astro';
+import { site } from '@/lib/site';
+
+const L = site.legal;
+---
+
+<BaseLayout
+  title="Libro de Reclamaciones | Nuna Terra Perú"
+  description={`Libro de Reclamaciones Virtual de ${L.businessName} (${L.tradeName}), conforme al Código de Protección y Defensa del Consumidor (Ley 29571).`}
+>
+  <section class="lr-hero">
+    <div class="container">
+      <p class="lr-hero__eyebrow"><span aria-hidden="true"></span>Atención al consumidor</p>
+      <h1 class="lr-hero__title">Libro de Reclamaciones</h1>
+      <p class="lr-hero__lead">
+        Conforme al Código de Protección y Defensa del Consumidor (Ley N.º 29571) y su
+        reglamento, ponemos a tu disposición nuestra hoja de reclamación virtual.
+      </p>
+    </div>
+  </section>
+
+  <section class="lr-section">
+    <div class="container lr-container">
+      <form class="lr-sheet" id="lr-form" novalidate>
+        <!-- Cabecera normalizada -->
+        <header class="lr-sheet__head">
+          <div class="lr-sheet__brand">
+            <img src="/icons/libro-reclamaciones.svg" alt="" width="44" height="44" class="lr-sheet__icon" />
+            <div>
+              <p class="lr-sheet__kicker">Hoja de Reclamación</p>
+              <p class="lr-sheet__book">LIBRO DE RECLAMACIONES</p>
+            </div>
+          </div>
+          <div class="lr-sheet__number">
+            <span>N.º de hoja</span>
+            <strong id="lr-number">Se asigna al enviar</strong>
+          </div>
+          <dl class="lr-sheet__meta">
+            <div><dt>Razón social</dt><dd>{L.businessName}</dd></div>
+            <div><dt>RUC</dt><dd>{L.ruc}</dd></div>
+            <div class="lr-span"><dt>Dirección</dt><dd>{L.address}</dd></div>
+            <div><dt>Fecha</dt><dd id="lr-date">—</dd></div>
+          </dl>
+        </header>
+
+        <!-- 1 -->
+        <fieldset class="lr-block">
+          <legend><span>1</span>Identificación del consumidor reclamante</legend>
+
+          <div class="field">
+            <label for="full_name">Nombre completo <span class="req">*</span></label>
+            <input id="full_name" name="full_name" autocomplete="name" required maxlength="200" />
+          </div>
+
+          <div class="field-row field-row--doc">
+            <div class="field">
+              <label for="doc_type">Tipo de documento <span class="req">*</span></label>
+              <select id="doc_type" name="doc_type" required>
+                <option value="DNI">DNI</option>
+                <option value="CE">CE (Carné de extranjería)</option>
+                <option value="Pasaporte">Pasaporte</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="doc_number">N.º de documento <span class="req">*</span></label>
+              <input id="doc_number" name="doc_number" required maxlength="20" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="address">Domicilio <span class="req">*</span></label>
+            <input id="address" name="address" autocomplete="street-address" required maxlength="300" />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="phone">Teléfono <span class="req">*</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="30" />
+            </div>
+            <div class="field">
+              <label for="email">Correo electrónico <span class="req">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" required maxlength="200" />
+            </div>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" id="is_minor" name="is_minor" aria-controls="guardian-box" />
+            <span>El consumidor es menor de edad</span>
+          </label>
+
+          <div class="lr-guardian" id="guardian-box" hidden>
+            <p class="lr-guardian__title">Datos del padre, madre o apoderado</p>
+            <div class="field">
+              <label for="guardian_name">Nombre completo <span class="req">*</span></label>
+              <input id="guardian_name" name="guardian_name" maxlength="200" />
+            </div>
+            <div class="field-row field-row--doc">
+              <div class="field">
+                <label for="guardian_doc_type">Tipo de documento <span class="req">*</span></label>
+                <select id="guardian_doc_type" name="guardian_doc_type">
+                  <option value="DNI">DNI</option>
+                  <option value="CE">CE (Carné de extranjería)</option>
+                  <option value="Pasaporte">Pasaporte</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="guardian_doc_number">N.º de documento <span class="req">*</span></label>
+                <input id="guardian_doc_number" name="guardian_doc_number" maxlength="20" autocomplete="off" />
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 2 -->
+        <fieldset class="lr-block">
+          <legend><span>2</span>Identificación del bien contratado</legend>
+
+          <div class="field-row field-row--amount">
+            <div class="field">
+              <span class="label" id="good-type-label">Tipo <span class="req">*</span></span>
+              <div class="seg" role="radiogroup" aria-labelledby="good-type-label">
+                <label><input type="radio" name="good_type" value="Producto" required /><span>Producto</span></label>
+                <label><input type="radio" name="good_type" value="Servicio" checked /><span>Servicio</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="amount">Monto reclamado (S/)</label>
+              <input id="amount" name="amount" inputmode="decimal" placeholder="0.00" maxlength="12" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="good_description">Descripción <span class="req">*</span></label>
+            <textarea id="good_description" name="good_description" rows="3" required maxlength="2000" placeholder="Indica el tour, paquete o servicio contratado y la fecha de la reserva o del servicio."></textarea>
+          </div>
+        </fieldset>
+
+        <!-- 3 -->
+        <fieldset class="lr-block">
+          <legend><span>3</span>Detalle de la reclamación</legend>
+
+          <div class="field">
+            <span class="label" id="claim-type-label">Tipo <span class="req">*</span></span>
+            <div class="claim-types" role="radiogroup" aria-labelledby="claim-type-label">
+              <label class="claim-type">
+                <input type="radio" name="claim_type" value="Reclamo" required />
+                <span class="claim-type__body">
+                  <strong>Reclamo</strong>
+                  <small>Disconformidad relacionada a los productos o servicios.</small>
+                </span>
+              </label>
+              <label class="claim-type">
+                <input type="radio" name="claim_type" value="Queja" required />
+                <span class="claim-type__body">
+                  <strong>Queja</strong>
+                  <small>Disconformidad no relacionada a los productos o servicios, o malestar respecto a la atención al público.</small>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="detail">Detalle <span class="req">*</span></label>
+            <textarea id="detail" name="detail" rows="5" required maxlength="4000"></textarea>
+          </div>
+          <div class="field">
+            <label for="request">Pedido del consumidor <span class="req">*</span></label>
+            <textarea id="request" name="request" rows="3" required maxlength="4000" placeholder="¿Qué solución esperas de nuestra parte?"></textarea>
+          </div>
+        </fieldset>
+
+        <!-- 4 -->
+        <fieldset class="lr-block">
+          <legend><span>4</span>Conformidad</legend>
+          <label class="check">
+            <input type="checkbox" id="accept" name="accept" required />
+            <span>
+              He leído y acepto la <a href="/politica-de-privacidad" target="_blank" rel="noopener">política de privacidad</a>
+              y autorizo el tratamiento de mis datos para atender este reclamo.
+              Declaro que la información consignada es verdadera.
+              <span class="req">*</span>
+            </span>
+          </label>
+
+          <ul class="lr-notes">
+            <li>La formulación del reclamo no impide acudir a otras vías de solución de controversias ni es requisito previo para interponer una denuncia ante el INDECOPI.</li>
+            <li>El proveedor deberá dar respuesta al reclamo o queja en un plazo no mayor a quince (15) días hábiles.</li>
+            <li>La recepción del reclamo no implica la aceptación de su contenido; la respuesta se enviará al correo electrónico consignado.</li>
+          </ul>
+        </fieldset>
+
+        <p class="form-status" id="lr-status" role="alert" aria-live="polite"></p>
+
+        <button class="btn btn--primary lr-submit" type="submit" id="lr-submit">Enviar hoja de reclamación</button>
+      </form>
+
+      <div class="lr-success" id="lr-success" hidden tabindex="-1">
+        <div class="lr-success__icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h2>Hoja de reclamación registrada</h2>
+        <p class="lr-success__label">Número de hoja</p>
+        <p class="lr-success__number" id="lr-success-number"></p>
+        <p id="lr-success-copy">Enviamos una copia a tu correo electrónico. Conserva este número para cualquier seguimiento.</p>
+        <p>Responderemos en un plazo no mayor a <strong>quince (15) días hábiles</strong>.</p>
+        <a class="btn btn--outline-dark" href="/">Volver al inicio</a>
+      </div>
+
+      <p class="lr-footnote">
+        {L.businessName} · RUC {L.ruc} · {L.address} ·
+        <a href={L.phoneUrl}>{L.phone}</a> · <a href={`mailto:${L.email}`}>{L.email}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style lang="scss">
+.lr-hero {
+  background:
+    radial-gradient(circle at 85% 10%, rgba(216, 185, 130, 0.14), transparent 42%),
+    var(--color-charcoal);
+  color: var(--color-ivory);
+  padding: 132px 0 60px;
+}
+.lr-hero__eyebrow {
+  display: flex; align-items: center; gap: 12px; margin: 0 0 16px;
+  color: var(--color-sand); font-size: .7rem; font-weight: 800;
+  letter-spacing: .22em; text-transform: uppercase;
+}
+.lr-hero__eyebrow span { width: 34px; height: 1px; background: linear-gradient(90deg, var(--color-sand), transparent); }
+.lr-hero__title {
+  margin: 0 0 14px; font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.05; color: var(--color-ivory); text-wrap: balance;
+}
+.lr-hero__lead { margin: 0; max-width: 620px; color: rgba(247,241,231,.7); line-height: 1.7; }
+
+.lr-section {
+  padding: 56px 0 96px;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 10%, rgba(47,93,80,.06) 0%, transparent 60%),
+    var(--color-ivory);
+}
+.lr-container { max-width: 820px; }
+
+.lr-sheet {
+  background: #fff;
+  border: 1px solid rgba(90,62,43,.14);
+  border-radius: 20px;
+  box-shadow: 0 16px 48px rgba(90,62,43,.08);
+  overflow: hidden;
+  display: grid;
+}
+.lr-sheet[hidden] { display: none; }
+
+/* Header */
+.lr-sheet__head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px 24px;
+  padding: 28px 32px;
+  background: var(--color-earth);
+  color: var(--color-ivory);
+}
+.lr-sheet__brand { display: flex; align-items: center; gap: 14px; }
+.lr-sheet__icon { color: var(--color-sand); filter: invert(78%) sepia(25%) saturate(500%) hue-rotate(2deg); }
+.lr-sheet__kicker { margin: 0; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(247,241,231,.65); }
+.lr-sheet__book { margin: 2px 0 0; font-family: var(--font-display); font-size: 1.5rem; letter-spacing: .04em; }
+.lr-sheet__number {
+  text-align: right; display: flex; flex-direction: column; gap: 2px;
+  span { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(247,241,231,.65); }
+  strong { font-size: .9rem; color: var(--color-sand); }
+}
+.lr-sheet__meta {
+  grid-column: 1 / -1; margin: 0; padding-top: 18px;
+  border-top: 1px solid rgba(247,241,231,.16);
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px 24px;
+  div { display: flex; flex-direction: column; gap: 2px; }
+  dt { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(247,241,231,.55); }
+  dd { margin: 0; font-size: .88rem; }
+}
+.lr-span { grid-column: span 2; }
+
+/* Blocks */
+.lr-block {
+  border: 0; border-top: 1px solid rgba(90,62,43,.1);
+  margin: 0; padding: 28px 32px 30px; min-width: 0;
+  display: grid; gap: 18px;
+}
+.lr-block legend {
+  float: left; width: 100%; padding: 0; margin: 0 0 4px;
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--font-display); font-size: 1.35rem; color: var(--color-earth);
+  & + * { clear: both; }
+  span {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--color-green); color: var(--color-ivory);
+    display: grid; place-items: center; font-family: inherit; font-size: .85rem; font-weight: 700;
+  }
+}
+
+/* Fields */
+.field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.field label, .field .label { font-size: .82rem; font-weight: 600; color: var(--color-earth); }
+.req { color: var(--color-green); font-weight: 700; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field-row--doc { grid-template-columns: 220px 1fr; }
+.field-row--amount { grid-template-columns: 1fr 1fr; align-items: start; }
+
+.field input, .field select, .field textarea {
+  width: 100%; border: 1px solid rgba(90,62,43,.18); border-radius: 12px;
+  background: #fff; padding: 13px 16px; color: var(--color-charcoal); font-size: .93rem;
+  font-family: inherit;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.field select {
+  -webkit-appearance: none; appearance: none; cursor: pointer; padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235A3E2B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center;
+}
+.field textarea { resize: vertical; min-height: 96px; }
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none; border-color: var(--color-green); box-shadow: 0 0 0 3px rgba(47,93,80,.12);
+}
+.field input::placeholder, .field textarea::placeholder { color: rgba(37,37,37,.35); }
+.field .is-invalid { border-color: #9a2f1a; box-shadow: 0 0 0 3px rgba(154,47,26,.1); }
+
+/* Segmented radio */
+.seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid rgba(90,62,43,.18); border-radius: 12px; overflow: hidden; background: #fff; }
+.seg label { position: relative; cursor: pointer; font-weight: 600; }
+.seg input { position: absolute; opacity: 0; inset: 0; }
+.seg span { display: block; text-align: center; padding: 13px 10px; font-size: .9rem; color: var(--color-earth); transition: background var(--transition), color var(--transition); }
+.seg input:checked + span { background: var(--color-green); color: var(--color-ivory); }
+.seg input:focus-visible + span { outline: 2px solid var(--color-sand); outline-offset: -3px; }
+
+/* Claim types */
+.claim-types { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.claim-type { position: relative; cursor: pointer; display: block; }
+.claim-type input { position: absolute; opacity: 0; inset: 0; }
+.claim-type__body {
+  display: flex; flex-direction: column; gap: 6px; height: 100%;
+  padding: 16px 18px; border: 1px solid rgba(90,62,43,.18); border-radius: 14px; background: #fff;
+  transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+  strong { color: var(--color-earth); font-size: 1rem; }
+  small { font-size: .8rem; line-height: 1.5; color: rgba(37,37,37,.68); }
+}
+.claim-type:hover .claim-type__body { border-color: rgba(47,93,80,.4); }
+.claim-type input:checked + .claim-type__body { border-color: var(--color-green); background: rgba(47,93,80,.06); box-shadow: 0 0 0 3px rgba(47,93,80,.1); }
+.claim-type input:focus-visible + .claim-type__body { outline: 2px solid var(--color-sand); outline-offset: 2px; }
+
+/* Checkbox */
+.check { display: flex; align-items: flex-start; gap: 10px; font-size: .86rem; line-height: 1.55; color: rgba(37,37,37,.78); cursor: pointer; }
+.check input { width: 18px; height: 18px; min-width: 18px; margin-top: 2px; accent-color: var(--color-green); cursor: pointer; }
+.check a { color: var(--color-green); font-weight: 600; }
+
+.lr-guardian {
+  display: grid; gap: 16px; padding: 18px 20px; border-radius: 14px;
+  background: rgba(216,185,130,.12); border: 1px dashed rgba(90,62,43,.25);
+}
+.lr-guardian[hidden] { display: none; }
+.lr-guardian__title { margin: 0; font-weight: 700; font-size: .85rem; color: var(--color-earth); }
+
+.lr-notes {
+  margin: 4px 0 0; padding: 16px 20px 16px 36px; border-radius: 14px;
+  background: var(--color-ivory); font-size: .82rem; line-height: 1.6; color: rgba(37,37,37,.75);
+  display: grid; gap: 6px;
+}
+
+/* Submit */
+.form-status { margin: 0; padding: 0 32px; font-size: .88rem; font-weight: 600; min-height: 1.4em; color: var(--color-green); }
+.form-status.is-error { color: #9a2f1a; }
+.form-status.is-loading { color: rgba(37,37,37,.55); font-weight: 400; }
+.lr-submit { margin: 0 32px 32px; width: fit-content; padding: 15px 32px; font-size: .95rem; }
+.lr-submit:disabled { opacity: .6; cursor: wait; }
+
+/* Success */
+.lr-success {
+  padding: 52px 36px; background: #fff; border: 1px solid rgba(47,93,80,.15);
+  border-radius: 20px; box-shadow: 0 12px 40px rgba(47,93,80,.08); text-align: center;
+  &[hidden] { display: none; }
+  h2 { font-family: var(--font-display); font-size: 2rem; color: var(--color-earth); margin: 0 0 18px; }
+  p { color: rgba(37,37,37,.74); max-width: 460px; margin: 0 auto 10px; line-height: 1.7; }
+}
+.lr-success__icon {
+  width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 22px;
+  background: rgba(47,93,80,.1); color: var(--color-green); display: grid; place-items: center;
+}
+.lr-success__label { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px !important; }
+.lr-success__number {
+  display: inline-block; font-family: var(--font-display); font-size: 1.5rem !important; color: var(--color-green) !important;
+  background: rgba(47,93,80,.08); padding: 10px 22px; border-radius: 12px; margin: 0 0 22px !important; word-break: break-all;
+}
+
+.lr-footnote { margin: 28px 0 0; text-align: center; font-size: .78rem; color: rgba(37,37,37,.55); line-height: 1.7; }
+.lr-footnote a { color: var(--color-green); }
+
+@media (max-width: 680px) {
+  .lr-hero { padding: 112px 0 44px; }
+  .lr-sheet__head { grid-template-columns: 1fr; padding: 24px 20px; }
+  .lr-sheet__number { text-align: left; }
+  .lr-sheet__meta { grid-template-columns: 1fr 1fr; }
+  .lr-span { grid-column: 1 / -1; }
+  .lr-block { padding: 24px 20px; }
+  .field-row, .field-row--doc, .field-row--amount, .claim-types { grid-template-columns: 1fr; }
+  .form-status { padding: 0 20px; }
+  .lr-submit { margin: 0 20px 24px; width: calc(100% - 40px); }
+  .lr-success { padding: 40px 22px; }
+}
+</style>
+
+<script>
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector(s) as T | null;
+  const form = $<HTMLFormElement>('#lr-form')!;
+  const statusEl = $('#lr-status')!;
+  const submitBtn = $<HTMLButtonElement>('#lr-submit')!;
+  const minor = $<HTMLInputElement>('#is_minor')!;
+  const guardianBox = $('#guardian-box')!;
+
+  const dateFmt = new Intl.DateTimeFormat('es-PE', { dateStyle: 'long', timeZone: 'America/Lima' });
+  $('#lr-date')!.textContent = dateFmt.format(new Date());
+
+  minor.addEventListener('change', () => {
+    guardianBox.hidden = !minor.checked;
+    ['guardian_name', 'guardian_doc_number'].forEach((id) => {
+      const el = document.getElementById(id) as HTMLInputElement;
+      el.required = minor.checked;
+    });
+  });
+
+  function setError(msg: string, field?: HTMLElement | null) {
+    statusEl.className = 'form-status is-error';
+    statusEl.textContent = msg;
+    if (field) {
+      field.classList.add('is-invalid');
+      field.focus?.();
+    }
+  }
+
+  form.addEventListener('input', (e) => (e.target as HTMLElement).classList.remove('is-invalid'));
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    form.querySelectorAll('.is-invalid').forEach((el) => el.classList.remove('is-invalid'));
+
+    const v = (n: string) => ((form.elements.namedItem(n) as HTMLInputElement)?.value ?? '').trim();
+    const el = (n: string) => form.elements.namedItem(n) as HTMLElement;
+
+    const required = ['full_name', 'doc_number', 'address', 'phone', 'email', 'good_description', 'detail', 'request'];
+    if (minor.checked) required.push('guardian_name', 'guardian_doc_number');
+    for (const n of required) {
+      if (!v(n)) return setError('Completa los campos obligatorios marcados con *.', el(n));
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) return setError('Ingresa un correo electrónico válido.', el('email'));
+    const amount = v('amount');
+    if (amount && !/^\d+([.,]\d{1,2})?$/.test(amount)) return setError('El monto debe ser un número válido, por ejemplo 150.00.', el('amount'));
+    const claim = form.querySelector<HTMLInputElement>('input[name="claim_type"]:checked');
+    if (!claim) return setError('Indica si tu caso es un reclamo o una queja.', form.querySelector('input[name="claim_type"]'));
+    if (!(el('accept') as HTMLInputElement).checked) return setError('Debes aceptar la política de privacidad y la declaración.', el('accept'));
+
+    const payload = {
+      full_name: v('full_name'),
+      doc_type: v('doc_type'),
+      doc_number: v('doc_number'),
+      address: v('address'),
+      phone: v('phone'),
+      email: v('email'),
+      is_minor: minor.checked,
+      guardian_name: minor.checked ? v('guardian_name') : '',
+      guardian_doc_type: minor.checked ? v('guardian_doc_type') : '',
+      guardian_doc_number: minor.checked ? v('guardian_doc_number') : '',
+      good_type: form.querySelector<HTMLInputElement>('input[name="good_type"]:checked')?.value ?? 'Servicio',
+      amount: amount.replace(',', '.'),
+      good_description: v('good_description'),
+      claim_type: claim.value,
+      detail: v('detail'),
+      request: v('request'),
+      accept: true,
+    };
+
+    submitBtn.disabled = true;
+    statusEl.className = 'form-status is-loading';
+    statusEl.textContent = 'Registrando tu hoja de reclamación…';
+
+    try {
+      const res = await fetch('/api/reclamaciones', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.message || 'Error');
+
+      $('#lr-number')!.textContent = data.number;
+      $('#lr-success-number')!.textContent = data.number;
+      if (data.copySent === false) {
+        $('#lr-success-copy')!.textContent = 'Tu reclamo fue registrado, pero no pudimos enviar la copia a tu correo. Guarda este número y escríbenos si la necesitas.';
+      }
+      form.hidden = true;
+      const ok = $('#lr-success')!;
+      ok.hidden = false;
+      ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      ok.focus();
+    } catch (err) {
+      submitBtn.disabled = false;
+      setError((err as Error).message && (err as Error).message !== 'Error'
+        ? (err as Error).message
+        : 'No se pudo enviar la hoja. Inténtalo de nuevo o escríbenos por correo.');
+    }
+  });
+</script>

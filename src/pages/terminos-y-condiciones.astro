@@ -1,94 +1,159 @@
 ---
 import LegalLayout from '@/components/layout/LegalLayout.astro';
+import { site } from '@/lib/site';
+
+const L = site.legal;
 
 const sections = [
   {
-    heading: 'Identidad de la empresa',
+    heading: 'Identificación del proveedor',
     paragraphs: [
-      'Nuna Terra Perú es una agencia boutique de viajes con sede en Cusco, Perú, dedicada al diseño y operación de paquetes turísticos, tours y experiencias personalizadas por la costa, sierra y selva del Perú.',
-      'El uso de este sitio web (nunaterraperu.com) y la contratación de cualquiera de nuestros servicios implican la aceptación de los presentes términos y condiciones.',
+      `El sitio web nunaterraperu.com y los servicios turísticos que se ofrecen a través de él son operados por ${L.businessName}, con RUC N.° ${L.ruc}, que utiliza el nombre comercial ${L.tradeName}, con domicilio fiscal en ${L.address}.`,
+      `Puedes contactarnos en ${site.email}, por WhatsApp al ${site.whatsapp} o por teléfono al ${L.phone}.`,
     ],
   },
   {
-    heading: 'Objeto de los servicios',
+    heading: 'Aceptación de los términos',
     paragraphs: [
-      'Ofrecemos itinerarios de viaje de uno o varios días que pueden incluir transporte, alojamiento, guiado, entradas y otros servicios turísticos, según se detalle en cada paquete o tour publicado en el sitio.',
-      'Las descripciones, fotografías, duraciones y precios publicados tienen carácter informativo y pueden ajustarse al confirmar la reserva, por disponibilidad, temporada o cambios operativos.',
+      'El uso de este sitio web y la contratación de cualquiera de nuestros servicios implican la aceptación de los presentes términos y condiciones. Si no estás de acuerdo con ellos, te pedimos no contratar nuestros servicios.',
+      'Podemos actualizar estos términos; la versión vigente al momento de confirmar tu reserva es la que se aplica a tu contratación.',
     ],
   },
   {
-    heading: 'Reservas y confirmación',
+    heading: 'Servicios ofrecidos',
     paragraphs: [
-      'Las solicitudes de reserva se realizan a través de nuestros formularios de contacto, WhatsApp o correo electrónico. Una reserva se considera confirmada únicamente cuando un asesor de Nuna Terra Perú la confirma por escrito y, de aplicar, se recibe el adelanto acordado.',
+      'Diseñamos y operamos itinerarios de uno o varios días que pueden incluir transporte, alojamiento, guiado, entradas y otros servicios turísticos, según se detalle en cada paquete, tour o cotización.',
+      'Las descripciones, fotografías, duraciones y precios publicados en el sitio tienen carácter informativo y pueden ajustarse al confirmar la reserva por disponibilidad, temporada o cambios operativos. Lo que obliga a las partes es lo indicado en la cotización confirmada por escrito.',
+    ],
+  },
+  {
+    heading: 'Proceso de contratación',
+    paragraphs: ['La contratación sigue estos pasos:'],
+    items: [
+      'Cotización: nos envías tu solicitud por formulario, WhatsApp o correo y te enviamos una propuesta con itinerario, servicios incluidos y no incluidos, precio y condiciones.',
+      'Confirmación escrita: aceptas la cotización por escrito (correo o WhatsApp) y un asesor confirma la disponibilidad.',
+      'Adelanto: la reserva queda asegurada una vez recibido el adelanto indicado en la cotización.',
+      'Voucher: te enviamos el voucher o confirmación del servicio con los detalles operativos (puntos de encuentro, horarios, contactos).',
+    ],
+  },
+  {
+    heading: 'Precios, procesos de cobro y comprobantes',
+    paragraphs: [
+      'Los precios se expresan en dólares americanos (USD) o soles (PEN), según se indique en la cotización, y son por persona salvo que se especifique lo contrario. No incluyen los servicios señalados expresamente como “no incluye”.',
     ],
     items: [
-      'Para confirmar la mayoría de servicios se requiere un adelanto, cuyo porcentaje se comunica al cotizar.',
-      'El saldo se cancela antes del inicio del servicio, salvo acuerdo distinto por escrito.',
-      'Los datos del viajero (nombre completo, documento, fecha de viaje) deben ser exactos; los errores pueden generar costos adicionales ante terceros (aerolíneas, trenes, entradas).',
+      'Adelanto: el porcentaje se comunica al cotizar y es necesario para confirmar la reserva.',
+      'Saldo: debe cancelarse en el plazo indicado en la cotización y, salvo acuerdo distinto por escrito, antes del inicio del servicio.',
+      'Moneda y tipo de cambio: si el pago se realiza en una moneda distinta a la cotizada, se aplicará el tipo de cambio informado al momento del pago. Las diferencias cambiarias o comisiones bancarias de tu entidad financiera corren por cuenta del pagador.',
+      'Comprobantes: emitimos boleta de venta o factura electrónica conforme a las normas de la SUNAT. Para factura, debes informar tu RUC y razón social antes de efectuar el pago.',
     ],
   },
   {
-    heading: 'Precios y medios de pago',
+    heading: 'Medios de pago aceptados',
     paragraphs: [
-      'Los precios se expresan en dólares americanos (USD) o soles (PEN), según se indique, y son por persona salvo que se especifique lo contrario. No incluyen servicios señalados expresamente como “no incluye”.',
-      'Los medios de pago disponibles (transferencia, pasarela de pago, efectivo) se informan al momento de la cotización. Las comisiones de terceros, cuando existan, se comunican antes del pago.',
-    ],
-  },
-  {
-    heading: 'Cambios y cancelaciones',
-    paragraphs: [
-      'Entendemos que un viaje puede cambiar. Las condiciones específicas de cambio o cancelación dependen de cada servicio y de los proveedores involucrados (por ejemplo, boletos a Machu Picchu, trenes o vuelos suelen ser no reembolsables).',
+      'Los medios de pago disponibles son los siguientes, según disponibilidad informada al cotizar. Las comisiones de terceros, cuando existan, se comunican antes del pago.',
     ],
     items: [
-      'Cancelaciones comunicadas con suficiente anticipación pueden recibir reembolso parcial, descontando gastos ya incurridos y servicios no reembolsables de terceros.',
-      'Los cambios de fecha están sujetos a disponibilidad y a posibles diferencias de tarifa.',
-      'Nuna Terra Perú puede modificar un itinerario por causas de fuerza mayor (clima, cierres de vías, paros, disposiciones de autoridades), priorizando siempre la seguridad del viajero y ofreciendo alternativas equivalentes cuando sea posible.',
+      'Transferencia bancaria o depósito en cuenta.',
+      'Yape y Plin.',
+      'Tarjeta de crédito o débito mediante pasarela o link de pago.',
+      'PayPal o Wise, para clientes del extranjero.',
+      'Efectivo en nuestra oficina.',
+    ],
+  },
+  {
+    heading: 'Política de cancelación',
+    paragraphs: [
+      'Esta es nuestra política general de cancelación, que se calcula según los días de anticipación respecto de la fecha de inicio del servicio. Servicios específicos (por ejemplo, temporada alta, trenes, boletos de ingreso o tarifas promocionales) pueden tener condiciones más estrictas, que se indican en la cotización y prevalecen sobre esta política.',
+    ],
+    items: [
+      'Más de 30 días antes del inicio: reembolso del monto pagado, menos los gastos administrativos y los servicios no reembolsables de terceros ya adquiridos.',
+      'Entre 15 y 30 días antes del inicio: reembolso del 50 % del monto pagado, menos los servicios no reembolsables de terceros.',
+      'Menos de 15 días antes del inicio, o inasistencia (no show): sin reembolso.',
+      'Toda cancelación debe solicitarse por escrito; la fecha de recepción de tu solicitud determina el tramo aplicable.',
+    ],
+  },
+  {
+    heading: 'Cambios de fecha',
+    items: [
+      'Los cambios de fecha están sujetos a disponibilidad y deben solicitarse por escrito.',
+      'Se permite una reprogramación sin penalidad si se solicita con al menos 15 días de anticipación al inicio del servicio.',
+      'Pueden aplicar diferencias tarifarias según temporada o proveedor.',
+      'Los boletos de Machu Picchu y los boletos de tren son nominales y no admiten cambios de fecha ni de titular, según las normas del Ministerio de Cultura, PeruRail e IncaRail. Si ya fueron emitidos, no son reembolsables.',
+    ],
+  },
+  {
+    heading: 'Reembolsos',
+    items: [
+      'Los reembolsos que correspondan se realizan por el mismo medio de pago utilizado, salvo acuerdo distinto.',
+      'El plazo máximo de devolución es de 30 días calendario desde la aprobación de la solicitud.',
+      'Las comisiones bancarias, de pasarela o de plataformas de pago, así como las diferencias de cambio, pueden ser descontadas del monto reembolsado.',
+    ],
+  },
+  {
+    heading: 'Cambios por fuerza mayor y modificaciones del itinerario',
+    paragraphs: [
+      `${L.tradeName} puede modificar, reprogramar o cancelar un servicio por causas de fuerza mayor o caso fortuito (clima, cierre de vías, paros, derrumbes, restricciones sanitarias, disposiciones de autoridades), priorizando siempre la seguridad del viajero.`,
+      'En esos casos ofreceremos alternativas equivalentes o una reprogramación; si no es posible, se devolverá el monto de los servicios no prestados que no hayan sido ya pagados de forma irrecuperable a terceros.',
     ],
   },
   {
     heading: 'Obligaciones del viajero',
     items: [
-      'Contar con documentación válida (pasaporte o documento de identidad vigente) y, de ser necesario, visas o permisos.',
+      'Contar con documentación válida (pasaporte o documento de identidad vigente) y, de ser necesario, visas o permisos. Los datos del viajero deben ser exactos; los errores pueden generar costos adicionales ante terceros.',
       'Llegar puntualmente a los puntos de encuentro indicados; las demoras pueden implicar la pérdida del servicio sin reembolso.',
       'Informar condiciones médicas relevantes antes de contratar actividades de esfuerzo físico o altura.',
       'Respetar las normas de los sitios visitados, el patrimonio cultural y las comunidades locales.',
+      'Contar con un seguro de viaje que cubra asistencia médica, cancelaciones y pérdida de equipaje.',
     ],
   },
   {
     heading: 'Responsabilidad',
     paragraphs: [
-      'Nuna Terra Perú actúa como organizador e intermediario entre el viajero y proveedores de servicios (transportes, hoteles, restaurantes, operadores locales). Hacemos una selección cuidadosa de proveedores, pero no respondemos por hechos imputables exclusivamente a terceros o por causas de fuerza mayor.',
-      'Recomendamos a todos los viajeros contar con un seguro de viaje que cubra asistencia médica, cancelaciones y pérdida de equipaje.',
+      `${L.tradeName} actúa como organizador e intermediario entre el viajero y proveedores de servicios (transportes, hoteles, restaurantes, operadores locales). Seleccionamos cuidadosamente a nuestros proveedores, pero no respondemos por hechos imputables exclusivamente a terceros, al propio viajero o a causas de fuerza mayor, en los términos permitidos por la ley.`,
+      'Nada en estos términos limita los derechos irrenunciables que el Código de Protección y Defensa del Consumidor (Ley N.° 29571) reconoce a los consumidores.',
+    ],
+  },
+  {
+    heading: 'Libro de Reclamaciones',
+    paragraphs: [
+      `Contamos con Libro de Reclamaciones virtual conforme al Código de Protección y Defensa del Consumidor. Puedes registrar tu queja o reclamo en ${L.complaintsBookPath}. Responderemos en un plazo máximo de 15 días hábiles, prorrogable conforme a la normativa vigente.`,
+    ],
+  },
+  {
+    heading: 'Prevención de la explotación sexual de niñas, niños y adolescentes (ESNNA)',
+    paragraphs: [
+      `${L.tradeName} mantiene una política de cero tolerancia frente a la explotación sexual de niñas, niños y adolescentes en el turismo, en cumplimiento de la Ley N.° 28251 y la Ley N.° 30802 y de las normas de prevención del sector. Nos comprometemos a no facilitar, promover ni tolerar estas conductas, a capacitar a nuestro personal y a exigir el mismo compromiso a nuestros proveedores.`,
+      'Si conoces o sospechas de un caso, puedes denunciarlo a la Policía Nacional del Perú, al Ministerio Público, a la Línea 100 del Ministerio de la Mujer y Poblaciones Vulnerables o escribiéndonos para que lo pongamos en conocimiento de las autoridades.',
     ],
   },
   {
     heading: 'Propiedad intelectual',
     paragraphs: [
-      'Los contenidos de este sitio (textos, fotografías, itinerarios, logotipos y diseño) son propiedad de Nuna Terra Perú o se usan con autorización de sus titulares. No está permitida su reproducción con fines comerciales sin consentimiento previo y por escrito.',
+      `Los contenidos de este sitio (textos, fotografías, itinerarios, logotipos y diseño) son propiedad de ${L.businessName} o se usan con autorización de sus titulares. No está permitida su reproducción con fines comerciales sin consentimiento previo y por escrito.`,
     ],
   },
   {
     heading: 'Protección de datos',
     paragraphs: [
-      'El tratamiento de los datos personales que nos proporciones se rige por nuestra Política de Privacidad, disponible en este mismo sitio, y por la Ley N.º 29733 — Ley de Protección de Datos Personales del Perú.',
+      'El tratamiento de tus datos personales se rige por nuestra Política de Privacidad y por la Ley N.° 29733, Ley de Protección de Datos Personales.',
     ],
   },
   {
-    heading: 'Ley aplicable y reclamos',
+    heading: 'Ley aplicable y jurisdicción',
     paragraphs: [
-      'Estos términos se rigen por las leyes de la República del Perú. Cualquier controversia se someterá a los jueces y tribunales de Cusco, sin perjuicio de los derechos del consumidor reconocidos por el Código de Protección y Defensa del Consumidor (Ley N.º 29571) y de la posibilidad de acudir a INDECOPI.',
-      'Contamos con Libro de Reclamaciones conforme a la normativa peruana vigente.',
+      'Estos términos se rigen por las leyes de la República del Perú. Cualquier controversia se someterá a los jueces y tribunales de la ciudad de Cusco, sin perjuicio de los derechos del consumidor y de la posibilidad de acudir ante INDECOPI.',
     ],
   },
 ];
 ---
 
 <LegalLayout
-  metaTitle="Términos y condiciones | Nuna Terra Perú"
-  description="Términos y condiciones de los servicios turísticos de Nuna Terra Perú: reservas, pagos, cambios, cancelaciones y responsabilidades."
+  metaTitle="Términos y condiciones de uso | Nuna Terra Perú"
+  description="Términos y condiciones de uso de Nuna Terra Perú (LENDAN S.A.C.): contratación, pagos, cancelaciones, reembolsos, reclamos y responsabilidades."
   eyebrow="Información legal"
-  title="Términos y condiciones"
-  updatedLabel="Última actualización: junio de 2026"
+  title="Términos y condiciones de uso"
+  updatedLabel="Última actualización: diciembre de 2026"
   sections={sections}
   contactHeading="¿Tienes dudas sobre estos términos?"
   contactText="Escríbenos y un asesor te responderá en menos de 24 horas."

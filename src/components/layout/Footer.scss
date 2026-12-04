@@ -276,6 +276,65 @@
 }
 
 /* ===============================
+   COMPLIANCE STRIP (datos legales, Libro de Reclamaciones, ESNNA)
+================================ */
+.footer-compliance {
+  position: relative;
+  z-index: 4;
+  background: #1f3a33;
+  border-top: 1px solid rgba(216, 185, 130, 0.22);
+  padding: 32px 0;
+  color: rgba(247, 241, 231, 0.86);
+}
+
+.footer-compliance__inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px 36px;
+  align-items: center;
+}
+
+.footer-company p {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+
+.footer-company span { color: var(--color-sand); font-weight: 700; }
+.footer-company strong { color: var(--color-ivory); font-weight: 700; }
+.footer-company i { font-style: normal; margin: 0 8px; opacity: 0.4; }
+.footer-company a { color: var(--color-ivory); text-decoration: underline; text-underline-offset: 3px; }
+.footer-company a:hover { color: var(--color-sand); }
+.footer-mincetur a { font-weight: 700; }
+
+.complaints-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 22px;
+  border-radius: 12px;
+  background: var(--color-ivory);
+  color: #5A3E2B;
+  text-decoration: none;
+  border: 2px solid var(--color-sand);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.complaints-badge:hover { transform: translateY(-2px); background: #fff; }
+.complaints-badge svg { width: 32px; height: 32px; flex-shrink: 0; color: #b3261e; }
+.complaints-badge__text { display: flex; flex-direction: column; line-height: 1.2; }
+.complaints-badge strong { font-size: 0.95rem; font-weight: 800; }
+.complaints-badge small { font-size: 0.7rem; letter-spacing: 0.06em; color: rgba(90, 62, 43, 0.75); }
+
+.footer-esnna { grid-column: 1 / -1; }
+
+@media (max-width: 800px) {
+  .footer-compliance__inner { grid-template-columns: 1fr; }
+  .complaints-badge { justify-self: start; }
+}
+
+/* ===============================
    BOTTOM BAR
    FIX CRÍTICO: mismo fondo que el footer, no blanco roto
 ================================ */
@@ -303,6 +362,8 @@
 
 .footer-legal {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: 10px;
   color: var(--color-ivory);

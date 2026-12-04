@@ -1,5 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import { site } from '@/lib/site';
+import { getLocaleFromUrl } from '@/lib/i18n';
 import './LegalLayout.scss';
 
 /**
@@ -33,6 +35,24 @@ const {
   contactHeading,
   contactText,
 } = Astro.props;
+
+const locale = getLocaleFromUrl(Astro.url.pathname);
+const labelsByLocale = {
+  es: { card: 'Datos del proveedor', businessName: 'Razón social', tradeName: 'Nombre comercial', ruc: 'RUC', address: 'Domicilio fiscal', phone: 'Teléfono', email: 'Correo', whatsapp: 'WhatsApp', complaints: 'Libro de Reclamaciones' },
+  en: { card: 'Provider details', businessName: 'Legal name', tradeName: 'Trade name', ruc: 'Tax ID (RUC)', address: 'Registered address', phone: 'Phone', email: 'Email', whatsapp: 'WhatsApp', complaints: 'Complaints Book' },
+  pt: { card: 'Dados do fornecedor', businessName: 'Razão social', tradeName: 'Nome comercial', ruc: 'RUC', address: 'Endereço fiscal', phone: 'Telefone', email: 'E-mail', whatsapp: 'WhatsApp', complaints: 'Livro de Reclamações' },
+  fr: { card: 'Identité du prestataire', businessName: 'Raison sociale', tradeName: 'Nom commercial', ruc: 'RUC', address: 'Siège fiscal', phone: 'Téléphone', email: 'E-mail', whatsapp: 'WhatsApp', complaints: 'Livre de réclamations' },
+};
+const labels = labelsByLocale[locale] ?? labelsByLocale.es;
+const complaintsHref = site.legal.complaintsBookPath;
+const identity = [
+  [labels.businessName, site.legal.businessName],
+  [labels.tradeName, site.legal.tradeName],
+  [labels.ruc, site.legal.ruc],
+  [labels.address, site.legal.address],
+  [labels.phone, site.legal.phone],
+  [labels.email, site.email],
+];
 ---
 
 <BaseLayout title={metaTitle} description={description}>
@@ -49,6 +69,18 @@ const {
 
   <section class="legal-body">
     <div class="container legal-body__container">
+      <aside class="legal-identity" aria-label={labels.card}>
+        <p class="legal-identity__title">{labels.card}</p>
+        <dl class="legal-identity__grid">
+          {identity.map(([label, value]) => (
+            <div class="legal-identity__item">
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </aside>
+
       {sections.map((section, index) => (
         <div class="legal-section">
           <h2 class="legal-section__heading">
@@ -75,9 +107,13 @@ const {
           <h2>{contactHeading}</h2>
           <p>{contactText}</p>
           <p class="legal-contact__channels">
-            <a href="mailto:info@nunaterraperu.com">info@nunaterraperu.com</a>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
             <span aria-hidden="true">·</span>
-            <a href="https://wa.me/51978388196" target="_blank" rel="noopener noreferrer">WhatsApp +51 978 388 196</a>
+            <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">{labels.whatsapp} {site.whatsapp}</a>
+            <span aria-hidden="true">·</span>
+            <a href={site.legal.phoneUrl}>{site.legal.phone}</a>
+            <span aria-hidden="true">·</span>
+            <a href={complaintsHref}>{labels.complaints}</a>
           </p>
         </div>
       )}

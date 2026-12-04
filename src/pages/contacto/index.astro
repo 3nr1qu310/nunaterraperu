@@ -185,6 +185,17 @@ const heroVideo = settings['contacto_hero_video'] || '';
                 </a>
               </li>
               <li>
+                <a class="info-contact" href={site.legal.phoneUrl}>
+                  <span class="info-contact__icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  </span>
+                  <div>
+                    <strong>Teléfono</strong>
+                    <span>{site.legal.phone}</span>
+                  </div>
+                </a>
+              </li>
+              <li>
                 <a class="info-contact" href={`mailto:${site.email}`}>
                   <span class="info-contact__icon" aria-hidden="true">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
@@ -222,6 +233,22 @@ const heroVideo = settings['contacto_hero_video'] || '';
                 Reservas seguras y asistencia 24/7
               </li>
             </ul>
+
+            <div class="info-legal">
+              <h4 class="info-legal__title">Datos del proveedor</h4>
+              <dl>
+                <div><dt>Razón social</dt><dd>{site.legal.businessName}</dd></div>
+                <div><dt>Nombre comercial</dt><dd>{site.legal.tradeName}</dd></div>
+                <div><dt>RUC</dt><dd>{site.legal.ruc}</dd></div>
+                <div><dt>Domicilio fiscal</dt><dd>{site.legal.address}</dd></div>
+                <div><dt>Teléfono</dt><dd><a href={site.legal.phoneUrl}>{site.legal.phone}</a></dd></div>
+                <div><dt>Correo</dt><dd><a href={`mailto:${site.legal.email}`}>{site.legal.email}</a></dd></div>
+              </dl>
+              <a class="info-legal__book" href={site.legal.complaintsBookPath}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+                Libro de Reclamaciones
+              </a>
+            </div>
           </div>
         </aside>
 
@@ -563,6 +590,43 @@ a.info-contact:hover {
   flex-shrink: 0;
   color: var(--color-sand);
 }
+
+/* ── Legal data block ────────────────────────────────── */
+.info-legal {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(247,241,231,.1);
+}
+
+.info-legal__title {
+  margin: 0 0 14px;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--color-sand);
+}
+
+.info-legal dl { margin: 0 0 18px; display: grid; gap: 8px; }
+.info-legal dl > div { display: grid; grid-template-columns: 112px 1fr; gap: 10px; }
+.info-legal dt { font-size: .76rem; color: rgba(247,241,231,.6); }
+.info-legal dd { margin: 0; font-size: .82rem; line-height: 1.45; color: rgba(247,241,231,.9); overflow-wrap: anywhere; }
+.info-legal a { color: inherit; text-decoration: none; }
+.info-legal dd a:hover { color: var(--color-sand); text-decoration: underline; }
+
+.info-legal__book {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--color-sand);
+  color: var(--color-ivory);
+  font-size: .8rem;
+  font-weight: 700;
+  transition: background var(--transition), color var(--transition);
+}
+.info-legal__book:hover { background: var(--color-sand); color: var(--color-earth); }
 
 /* ── Responsive ──────────────────────────────────────── */
 @media (max-width: 1024px) {

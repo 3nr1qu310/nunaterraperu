@@ -1,0 +1,80 @@
+---
+/**
+ * Aviso de prevención de la Explotación Sexual de Niñas, Niños y Adolescentes (ESNNA).
+ * Texto legal en español, tal como lo exige MINCETUR (se mantiene en español en todos los idiomas).
+ *
+ * Variantes:
+ *  - "compact": franja para el footer, enlaza a la página completa.
+ *  - "full": afiche completo para /prevencion-esnna.
+ *
+ * AFICHE OFICIAL: si se coloca la imagen oficial de MINCETUR en
+ * public/images/, pasarla con la prop `officialImage`. Por defecto usa el logo "Protégeme" (/images/esnna-protegeme.png)
+ * y se mostrará junto al aviso digital (solo variante "full").
+ */
+import { site } from '@/lib/site';
+import './EsnnaNotice.scss';
+
+interface Props {
+  variant?: 'compact' | 'full';
+  officialImage?: string;
+  href?: string;
+}
+
+const { variant = 'compact', officialImage = '/images/esnna-protegeme.png', href = site.legal.esnnaPath } = Astro.props;
+const logoAlt = 'Protégeme – Turismo Responsable para prevenir la explotación sexual de niñas, niños y adolescentes (MINCETUR)';
+
+const headline = 'En el Perú la explotación sexual de niñas, niños y adolescentes es un delito';
+const penalty =
+  'La explotación sexual de niñas, niños y adolescentes se sanciona con pena privativa de libertad no menor de quince (15) ni mayor de veinte (20) años (Código Penal, art. 129-H, Ley N.° 30963).';
+const laws =
+  'Los prestadores de servicios turísticos estamos obligados por la Ley N.° 30802 y la Ley N.° 28251 a prevenir, advertir y denunciar estos hechos.';
+const stance = `Nuna Terra Perú / ${site.legal.businessName} rechaza y denuncia toda forma de explotación sexual de niñas, niños y adolescentes.`;
+const report = [
+  { label: 'Línea 100 (MIMP)', value: '100', href: 'tel:100' },
+  { label: 'Policía Nacional', value: '105', href: 'tel:105' },
+  { label: 'Fiscalía', value: 'Ministerio Público', href: 'https://www.gob.pe/mpfn' },
+];
+---
+
+{variant === 'compact' ? (
+  <aside class="esnna esnna--compact" aria-label="Prevención de la explotación sexual de niñas, niños y adolescentes">
+    <span class="esnna__logo"><img src={officialImage} alt={logoAlt} width="72" height="100" loading="lazy" /></span>
+    <div class="esnna__body">
+      <p class="esnna__headline">{headline}.</p>
+      <p class="esnna__text">
+        Pena privativa de libertad de 15 a 20 años (Ley N.° 30963). Denuncia: Línea 100 (MIMP) · Policía Nacional 105 · Fiscalía.
+      </p>
+    </div>
+    <a class="esnna__link" href={href}>Más información</a>
+  </aside>
+) : (
+  <section class="esnna esnna--full" aria-labelledby="esnna-title">
+    <div class="esnna__poster">
+      <span class="esnna__badge">Prevención ESNNA</span>
+      <h2 id="esnna-title" class="esnna__title">{headline}</h2>
+      <p class="esnna__penalty">{penalty}</p>
+      <p class="esnna__text">{laws}</p>
+      <p class="esnna__stance">{stance}</p>
+
+      <div class="esnna__report">
+        <h3>Denuncia</h3>
+        <ul>
+          {report.map((r) => (
+            <li>
+              <a href={r.href} {...(r.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                <strong>{r.value}</strong>
+                <span>{r.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    {officialImage && (
+      <figure class="esnna__official">
+        <img src={officialImage} alt={logoAlt} loading="lazy" />
+      </figure>
+    )}
+  </section>
+)}

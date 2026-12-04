@@ -1,0 +1,70 @@
+---
+import BaseLayout from '@/components/layout/BaseLayout.astro';
+import EsnnaNotice from '@/components/legal/EsnnaNotice.astro';
+import { site } from '@/lib/site';
+
+// Afiche oficial MINCETUR: colocar en public/images/esnna-mincetur.jpg y pasar como officialImage.
+const commitments = [
+  { t: 'No promovemos ni facilitamos', d: 'No promovemos, facilitamos ni toleramos ninguna actividad que implique explotación sexual de niñas, niños y adolescentes, ni en nuestros servicios ni en los de nuestros proveedores.' },
+  { t: 'Capacitación del personal', d: 'Nuestro equipo y guías conocen la normativa vigente y los protocolos para identificar y actuar ante posibles casos.' },
+  { t: 'Denuncia ante las autoridades', d: 'Ante cualquier sospecha o hecho, lo comunicamos de inmediato a la Línea 100 (MIMP), la Policía Nacional (105) y la Fiscalía.' },
+  { t: 'Comunicación a proveedores', d: 'Informamos este código de conducta a hoteles, transportistas, guías y demás aliados, y dejamos de trabajar con quien lo incumpla.' },
+];
+---
+
+<BaseLayout
+  title="Prevención de la explotación sexual de niñas, niños y adolescentes | Nuna Terra Perú"
+  description="Compromiso de Nuna Terra Perú con la prevención de la explotación sexual de niñas, niños y adolescentes (ESNNA). Canales de denuncia: Línea 100, Policía 105, Fiscalía."
+>
+  <section class="esnna-page">
+    <div class="container">
+      <header class="esnna-page__head">
+        <p class="eyebrow">Turismo responsable</p>
+        <h1 class="h2">Prevención de la ESNNA</h1>
+      </header>
+
+      <EsnnaNotice variant="full" />
+
+      <div class="commit">
+        <h2 class="commit__title">Nuestro compromiso y código de conducta</h2>
+        <p class="commit__lead">
+          {site.legal.businessName} (Nuna Terra Perú) asume el siguiente código de conducta para proteger a la niñez y adolescencia.
+        </p>
+        <ol class="commit__list">
+          {commitments.map((c) => (
+            <li>
+              <h3>{c.t}</h3>
+              <p>{c.d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style lang="scss">
+.esnna-page { padding: 140px 0 110px; background: var(--color-ivory); }
+.esnna-page__head { margin-bottom: 32px; }
+.commit { margin-top: 64px; max-width: 900px; }
+.commit__title { font-family: var(--font-display); font-size: clamp(1.7rem, 3vw, 2.4rem); color: var(--color-green, #2f5d50); margin: 0 0 12px; }
+.commit__lead { color: var(--color-earth); line-height: 1.7; margin: 0 0 28px; }
+.commit__list { list-style: none; counter-reset: c; padding: 0; margin: 0; display: grid; gap: 18px; }
+.commit__list li {
+  counter-increment: c;
+  position: relative;
+  padding: 20px 22px 20px 70px;
+  background: #fff;
+  border: 1px solid rgba(90, 62, 43, 0.14);
+  border-radius: 14px;
+}
+.commit__list li::before {
+  content: counter(c);
+  position: absolute; left: 20px; top: 18px;
+  width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #2f5d50; color: #fff; font-weight: 800;
+}
+.commit__list h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--color-earth); }
+.commit__list p { margin: 0; line-height: 1.65; color: rgba(90, 62, 43, 0.9); }
+</style>

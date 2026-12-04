@@ -1,6 +1,7 @@
 ---
 import { site } from '@/lib/site';
 import { getLocaleFromUrl } from '@/lib/i18n';
+import EsnnaNotice from '@/components/legal/EsnnaNotice.astro';
 import './Footer.scss';
 
 const locale = getLocaleFromUrl(Astro.url.pathname);
@@ -36,6 +37,15 @@ const labels = {
     copyright: '© 2026 Nuna Terra Perú · Todos los derechos reservados',
     privacy: 'Política de privacidad',
     terms: 'Términos y condiciones',
+    legalName: 'Razón social',
+    legalTrade: 'Nombre comercial',
+    legalRuc: 'RUC',
+    legalAddress: 'Domicilio fiscal',
+    legalPhone: 'Teléfono',
+    legalEmail: 'Correo',
+    complaintsLink: 'Libro de reclamaciones',
+    complaintsSub: 'Hoja de reclamaciones virtual',
+    mincetur: 'Prestador inscrito en el Directorio Nacional de Prestadores de Servicios Turísticos Calificados – MINCETUR',
   },
   en: {
     statement: ['The ', 'soul', ' of ', 'Peru', 'in every destination.'],
@@ -55,6 +65,15 @@ const labels = {
     copyright: '© 2026 Nuna Terra Perú · All rights reserved',
     privacy: 'Privacy policy',
     terms: 'Terms and conditions',
+    legalName: 'Company name',
+    legalTrade: 'Trade name',
+    legalRuc: 'Tax ID (RUC)',
+    legalAddress: 'Registered address',
+    legalPhone: 'Phone',
+    legalEmail: 'Email',
+    complaintsLink: 'Complaints book',
+    complaintsSub: 'Complaints Book',
+    mincetur: 'Prestador inscrito en el Directorio Nacional de Prestadores de Servicios Turísticos Calificados – MINCETUR',
   },
   pt: {
     statement: ['A ', 'alma', ' do ', 'Peru', 'em cada destino.'],
@@ -74,6 +93,15 @@ const labels = {
     copyright: '© 2026 Nuna Terra Perú · Todos os direitos reservados',
     privacy: 'Política de privacidade',
     terms: 'Termos e condições',
+    legalName: 'Razão social',
+    legalTrade: 'Nome comercial',
+    legalRuc: 'RUC',
+    legalAddress: 'Endereço fiscal',
+    legalPhone: 'Telefone',
+    legalEmail: 'E-mail',
+    complaintsLink: 'Livro de reclamações',
+    complaintsSub: 'Livro de Reclamações',
+    mincetur: 'Prestador inscrito en el Directorio Nacional de Prestadores de Servicios Turísticos Calificados – MINCETUR',
   },
   fr: {
     statement: ["L'", 'âme', ' du ', 'Pérou', 'dans chaque destination.'],
@@ -93,6 +121,15 @@ const labels = {
     copyright: '© 2026 Nuna Terra Perú · Tous droits réservés',
     privacy: 'Politique de confidentialité',
     terms: 'Conditions générales',
+    legalName: 'Raison sociale',
+    legalTrade: 'Nom commercial',
+    legalRuc: 'RUC',
+    legalAddress: 'Siège fiscal',
+    legalPhone: 'Téléphone',
+    legalEmail: 'E-mail',
+    complaintsLink: 'Livre de réclamations',
+    complaintsSub: 'Livre de réclamations',
+    mincetur: 'Prestador inscrito en el Directorio Nacional de Prestadores de Servicios Turísticos Calificados – MINCETUR',
   },
 }[locale];
 ---
@@ -198,6 +235,7 @@ const labels = {
           <h4>{labels.contactCol}</h4>
           <ul>
             <li><a href={site.whatsappUrl}>{site.whatsapp}</a></li>
+            <li><a href={site.legal.phoneUrl}>{site.legal.phone}</a></li>
             <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
             <li><span>{site.location}</span></li>
             <li><span>{labels.hours}</span></li>
@@ -208,12 +246,57 @@ const labels = {
     </div>
   </div>
 
+  <div class="footer-compliance">
+    <div class="container footer-compliance__inner">
+      <div class="footer-company">
+        <p>
+          <span>{labels.legalName}:</span> <strong>{site.legal.businessName}</strong>
+          <i aria-hidden="true">|</i>
+          <span>{labels.legalTrade}:</span> <strong>{site.legal.tradeName}</strong>
+          <i aria-hidden="true">|</i>
+          <span>{labels.legalRuc}:</span> <strong>{site.legal.ruc}</strong>
+        </p>
+        <p>
+          <span>{labels.legalAddress}:</span> {site.legal.address}
+          <i aria-hidden="true">|</i>
+          <span>{labels.legalPhone}:</span> <a href={site.legal.phoneUrl}>{site.legal.phone}</a>
+          <i aria-hidden="true">|</i>
+          <span>{labels.legalEmail}:</span> <a href={`mailto:${site.legal.email}`}>{site.legal.email}</a>
+        </p>
+        {/* Distintivo MINCETUR: solo se muestra cuando site.legal.mincetur.approved es true y hay certificateUrl. */}
+        {site.legal.mincetur.approved && site.legal.mincetur.certificateUrl && (
+          <p class="footer-mincetur">
+            <a href={site.legal.mincetur.certificateUrl} target="_blank" rel="noopener noreferrer">{labels.mincetur}</a>
+          </p>
+        )}
+      </div>
+
+      <a class="complaints-badge" href={site.legal.complaintsBookPath}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/>
+          <path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>
+          <path d="M9 7h7M9 11h5"/>
+        </svg>
+        <span class="complaints-badge__text">
+          <strong>Libro de Reclamaciones</strong>
+          <small>{labels.complaintsSub}</small>
+        </span>
+      </a>
+
+      <div class="footer-esnna">
+        <EsnnaNotice variant="compact" />
+      </div>
+    </div>
+  </div>
+
   <div class="footer-bottom">
     <p>{labels.copyright}</p>
     <div class="footer-legal">
       <a href={routes.privacy}>{labels.privacy}</a>
       <span aria-hidden="true">·</span>
       <a href={routes.terms}>{labels.terms}</a>
+      <span aria-hidden="true">·</span>
+      <a href={site.legal.complaintsBookPath}>Libro de Reclamaciones</a>
     </div>
   </div>
 </footer>
