@@ -3,7 +3,7 @@ import { supabase } from './supabase';
 // Videos pesados de Supabase con una copia comprimida servida desde la web.
 // Si se elige otro video en el panel, se usa ese tal cual.
 const COMPRESSED_VIDEOS: Record<string, string> = {
-  '12564706_1080_1920_30fps.mp4': '/videos/portada-1080.mp4',
+  '12564706_1080_1920_30fps.mp4': '/videos/portada-1080.mp4?v=2',
 };
 
 function lighten(value: string): string {
