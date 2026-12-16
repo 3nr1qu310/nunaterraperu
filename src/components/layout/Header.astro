@@ -168,10 +168,15 @@ const regionHref = (item) => {
     : `/${currentLocale}/regions/${item.slug}`;
 };
 
-const packages = (await getPackages(currentLocale)).slice(0, 4);
-const tours = (await getTours(currentLocale)).slice(0, 6);
-const destinations = await getDestinations(currentLocale);
-const regions = await getRegions(currentLocale);
+// Consultas en paralelo: en serie sumaban el tiempo de espera de cada una
+const [allPackages, allTours, destinations, regions] = await Promise.all([
+  getPackages(currentLocale),
+  getTours(currentLocale),
+  getDestinations(currentLocale),
+  getRegions(currentLocale),
+]);
+const packages = allPackages.slice(0, 4);
+const tours = allTours.slice(0, 6);
 
 const allProducts = [...packages, ...tours];
 

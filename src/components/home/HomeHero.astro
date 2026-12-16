@@ -114,7 +114,11 @@ const firstImage = images[0] || heroImage;
           }
         });
 
-        if (video && video.dataset.heroVideo) {
+        // Con ahorro de datos o conexión lenta se queda la foto: el video pesa varios MB.
+        const net = navigator.connection;
+        const slowNet = net && (net.saveData || /2g|3g/.test(net.effectiveType || ''));
+
+        if (video && video.dataset.heroVideo && !slowNet) {
           video.src = video.dataset.heroVideo;
           video.autoplay = true;
           video.addEventListener('playing', () => {
