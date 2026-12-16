@@ -64,6 +64,13 @@ const skipLink = {
       // video recién se descarga cuando la página terminó de cargar.
       (() => {
         function hydrateDeferredVideos() {
+          // En celular, con ahorro de datos o conexión lenta se queda el poster.
+          const net = navigator.connection;
+          if (
+            window.matchMedia('(max-width: 767px)').matches ||
+            (net && (net.saveData || /2g|3g/.test(net.effectiveType || '')))
+          ) return;
+
           document.querySelectorAll('video[data-deferred-video]').forEach((video) => {
             video.src = video.dataset.deferredVideo;
             video.removeAttribute('data-deferred-video');

@@ -114,9 +114,11 @@ const firstImage = images[0] || heroImage;
           }
         });
 
-        // Con ahorro de datos o conexión lenta se queda la foto: el video pesa varios MB.
+        // En celular, con ahorro de datos o conexión lenta se queda la foto: el video pesa varios MB.
         const net = navigator.connection;
-        const slowNet = net && (net.saveData || /2g|3g/.test(net.effectiveType || ''));
+        const slowNet =
+          window.matchMedia('(max-width: 767px)').matches ||
+          (net && (net.saveData || /2g|3g/.test(net.effectiveType || '')));
 
         if (video && video.dataset.heroVideo && !slowNet) {
           video.src = video.dataset.heroVideo;
