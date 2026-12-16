@@ -1,70 +1,421 @@
 ---
 import BaseLayout from '@/components/layout/BaseLayout.astro';
-import EsnnaNotice from '@/components/legal/EsnnaNotice.astro';
 import { site } from '@/lib/site';
 
-// Afiche oficial MINCETUR: colocar en public/images/esnna-mincetur.jpg y pasar como officialImage.
+/**
+ * Afiche digital de prevención ESNNA (formato del afiche MINCETUR / DIRCETUR).
+ * Si DIRCETUR entrega el afiche oficial en imagen, puede colocarse en
+ * public/images/ y mostrarse en lugar de este bloque.
+ */
 const commitments = [
   { t: 'No promovemos ni facilitamos', d: 'No promovemos, facilitamos ni toleramos ninguna actividad que implique explotación sexual de niñas, niños y adolescentes, ni en nuestros servicios ni en los de nuestros proveedores.' },
   { t: 'Capacitación del personal', d: 'Nuestro equipo y guías conocen la normativa vigente y los protocolos para identificar y actuar ante posibles casos.' },
-  { t: 'Denuncia ante las autoridades', d: 'Ante cualquier sospecha o hecho, lo comunicamos de inmediato a la Línea 100 (MIMP), la Policía Nacional (105) y la Fiscalía.' },
+  { t: 'Denuncia ante las autoridades', d: 'Ante cualquier sospecha o hecho, lo comunicamos de inmediato a la Línea 100 (MIMP), la Policía Nacional (105) y el Ministerio Público.' },
   { t: 'Comunicación a proveedores', d: 'Informamos este código de conducta a hoteles, transportistas, guías y demás aliados, y dejamos de trabajar con quien lo incumpla.' },
 ];
 ---
 
 <BaseLayout
   title="Prevención de la explotación sexual de niñas, niños y adolescentes | Nuna Terra Perú"
-  description="Compromiso de Nuna Terra Perú con la prevención de la explotación sexual de niñas, niños y adolescentes (ESNNA). Canales de denuncia: Línea 100, Policía 105, Fiscalía."
+  description="En Nuna Terra Perú no promovemos ni permitimos la explotación sexual de niñas, niños y adolescentes, conforme a la Ley N.° 29408. Denuncia: Línea 100."
 >
   <section class="esnna-page">
-    <div class="container">
+    <div class="container esnna-page__container">
       <header class="esnna-page__head">
-        <p class="eyebrow">Turismo responsable</p>
-        <h1 class="h2">Prevención de la ESNNA</h1>
+        <p class="esnna-page__eyebrow">Turismo responsable · Aviso legal</p>
+        <h1 class="esnna-page__title">Prevención de la explotación sexual de niñas, niños y adolescentes</h1>
       </header>
 
-      <EsnnaNotice variant="full" />
+      <!-- Afiche -->
+      <article class="poster" aria-labelledby="poster-statement">
+        <div class="poster__logo">
+          <img
+            src="/images/esnna-protegeme.png"
+            alt="Protégeme – Turismo Responsable para prevenir la explotación sexual de niñas, niños y adolescentes"
+            width="180"
+            height="250"
+          />
+        </div>
 
-      <div class="commit">
-        <h2 class="commit__title">Nuestro compromiso y código de conducta</h2>
-        <p class="commit__lead">
-          {site.legal.businessName} (Nuna Terra Perú) asume el siguiente código de conducta para proteger a la niñez y adolescencia.
+        <p id="poster-statement" class="poster__statement" lang="es">
+          En esta agencia <strong>no promovemos ni permitimos la explotación sexual de niñas, niños y adolescentes</strong>,
+          ni cualquier otro ilícito penal del cual tomemos conocimiento en el desarrollo de nuestra actividad,
+          conforme a lo dispuesto en la Ley N.° 29408.
         </p>
-        <ol class="commit__list">
-          {commitments.map((c) => (
+
+        <hr class="poster__rule" />
+
+        <p class="poster__translation" lang="en">
+          In this travel agency, we do not promote or permit the sexual exploitation of girls, children and
+          teenagers, nor any other crime of which we take knowledge in the development of our activity,
+          according to Law N.° 29408.
+        </p>
+
+        <div class="poster__report">
+          <p class="poster__report-text">
+            Si conoces algún caso de explotación sexual de menores de 18 años,
+            <strong>¡no dudes en denunciarlo!</strong>
+          </p>
+
+          <a class="hotline" href="tel:100" aria-label="Llama gratis a la Línea 100, atención las 24 horas">
+            <span class="hotline__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+            </span>
+            <span class="hotline__body">
+              <small>Llama a</small>
+              <strong>Línea <em>100</em></strong>
+              <small>Llamada gratuita las 24 horas</small>
+            </span>
+          </a>
+        </div>
+
+        <p class="poster__penalty">
+          La explotación sexual de niñas, niños y adolescentes es un delito sancionado con pena privativa de libertad
+          no menor de 15 ni mayor de 20 años (Código Penal, art. 129-H). También puedes denunciar ante la
+          Policía Nacional (105) o el Ministerio Público.
+        </p>
+
+        <footer class="poster__footer">
+          <div class="inst">
+            <span class="inst__flag" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="inst__name"><b>Perú</b> Ministerio de la Mujer y Poblaciones Vulnerables</span>
+          </div>
+          <div class="inst">
+            <span class="inst__name inst__name--stack"><b>DIRCETUR Cusco</b> Dirección Regional de Comercio Exterior y Turismo</span>
+          </div>
+          <div class="inst inst--brand">
+            <img src="/icons/logo.svg" alt={`${site.name} – ${site.legal.businessName}`} height="44" />
+          </div>
+        </footer>
+      </article>
+
+      <div class="poster-actions">
+        <button type="button" class="poster-actions__print" onclick="window.print()">Imprimir afiche</button>
+      </div>
+
+      <!-- Código de conducta -->
+      <section class="conduct" aria-labelledby="conduct-title">
+        <div class="conduct__intro">
+          <p class="esnna-page__eyebrow">Código de conducta</p>
+          <h2 id="conduct-title" class="conduct__title">Nuestro compromiso</h2>
+          <p class="conduct__lead">
+            {site.legal.businessName}, con nombre comercial {site.legal.tradeName} y RUC {site.legal.ruc},
+            asume el siguiente código de conducta para proteger a la niñez y adolescencia, en cumplimiento de la
+            Ley N.° 29408, Ley General de Turismo, y la Ley N.° 30802.
+          </p>
+        </div>
+        <ol class="conduct__list">
+          {commitments.map((c, i) => (
             <li>
-              <h3>{c.t}</h3>
-              <p>{c.d}</p>
+              <span class="conduct__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{c.t}</h3>
+                <p>{c.d}</p>
+              </div>
             </li>
           ))}
         </ol>
-      </div>
+      </section>
     </div>
   </section>
 </BaseLayout>
 
 <style lang="scss">
-.esnna-page { padding: 140px 0 110px; background: var(--color-ivory); }
-.esnna-page__head { margin-bottom: 32px; }
-.commit { margin-top: 64px; max-width: 900px; }
-.commit__title { font-family: var(--font-display); font-size: clamp(1.7rem, 3vw, 2.4rem); color: var(--color-green, #2f5d50); margin: 0 0 12px; }
-.commit__lead { color: var(--color-earth); line-height: 1.7; margin: 0 0 28px; }
-.commit__list { list-style: none; counter-reset: c; padding: 0; margin: 0; display: grid; gap: 18px; }
-.commit__list li {
-  counter-increment: c;
+$blue: #1479b8;
+$blue-deep: #0d5a8c;
+$red: #d7262e;
+
+.esnna-page {
+  padding: 140px 0 110px;
+  background: var(--color-ivory);
+}
+
+.esnna-page__container { max-width: 980px; }
+
+.esnna-page__head {
+  text-align: center;
+  margin: 0 auto 40px;
+  max-width: 720px;
+}
+
+.esnna-page__eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-green, #2f5d50);
+}
+
+.esnna-page__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+  line-height: 1.15;
+  color: var(--color-earth);
+}
+
+/* ---------- Afiche ---------- */
+.poster {
   position: relative;
-  padding: 20px 22px 20px 70px;
   background: #fff;
-  border: 1px solid rgba(90, 62, 43, 0.14);
-  border-radius: 14px;
+  border-radius: 6px;
+  border-top: 6px solid $blue;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 30px 70px -30px rgba(13, 90, 140, 0.35);
+  padding: clamp(32px, 6vw, 64px) clamp(22px, 6vw, 72px) 0;
+  text-align: center;
+  color: $blue;
+  overflow: hidden;
 }
-.commit__list li::before {
-  content: counter(c);
-  position: absolute; left: 20px; top: 18px;
-  width: 36px; height: 36px; border-radius: 50%;
-  display: grid; place-items: center;
-  background: #2f5d50; color: #fff; font-weight: 800;
+
+.poster__logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: clamp(24px, 4vw, 36px);
+
+  img { width: clamp(130px, 22vw, 180px); height: auto; }
 }
-.commit__list h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--color-earth); }
-.commit__list p { margin: 0; line-height: 1.65; color: rgba(90, 62, 43, 0.9); }
+
+.poster__statement {
+  margin: 0 auto;
+  max-width: 760px;
+  font-size: clamp(1.02rem, 2.1vw, 1.32rem);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+
+  strong { font-weight: 800; color: $blue-deep; }
+}
+
+.poster__rule {
+  width: min(560px, 80%);
+  margin: clamp(20px, 3vw, 28px) auto;
+  border: 0;
+  border-top: 1.5px solid rgba(20, 121, 184, 0.45);
+}
+
+.poster__translation {
+  margin: 0 auto;
+  max-width: 600px;
+  font-size: clamp(0.8rem, 1.5vw, 0.92rem);
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: rgba(20, 121, 184, 0.85);
+  text-wrap: balance;
+}
+
+.poster__report {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: clamp(20px, 4vw, 48px);
+  max-width: 680px;
+  margin: clamp(32px, 5vw, 44px) auto 0;
+  text-align: left;
+}
+
+.poster__report-text {
+  margin: 0;
+  font-size: clamp(0.98rem, 1.8vw, 1.1rem);
+  line-height: 1.5;
+  text-align: right;
+
+  strong { display: block; font-weight: 800; color: $blue-deep; }
+}
+
+.hotline {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 22px 12px 14px;
+  border-left: 2px solid $red;
+  text-decoration: none;
+  color: $red;
+  transition: transform 0.2s ease;
+
+  &:hover { transform: translateY(-2px); }
+  &:focus-visible { outline: 2px solid $blue; outline-offset: 4px; }
+}
+
+.hotline__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: $red;
+  color: #fff;
+
+  svg { width: 22px; height: 22px; }
+}
+
+.hotline__body {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+
+  small { font-size: 0.72rem; color: #5b5b5b; }
+
+  strong {
+    font-size: 1.9rem;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: $red;
+
+    em { font-style: normal; color: $blue-deep; }
+  }
+}
+
+.poster__penalty {
+  max-width: 680px;
+  margin: clamp(28px, 4vw, 36px) auto 0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: #55606a;
+}
+
+.poster__footer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  gap: 24px;
+  margin: clamp(32px, 5vw, 44px) calc(-1 * clamp(22px, 6vw, 72px)) 0;
+  padding: 22px clamp(22px, 5vw, 56px);
+  background: #f4f6f8;
+  border-top: 1px solid #e3e8ec;
+}
+
+.inst {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #2b2b2b;
+  text-align: left;
+}
+
+.inst__flag {
+  display: inline-flex;
+  height: 26px;
+  border: 1px solid #ddd;
+
+  i { width: 9px; background: $red; }
+  i:nth-child(2) { background: #fff; }
+}
+
+.inst__name {
+  font-size: 0.72rem;
+  line-height: 1.3;
+  max-width: 190px;
+
+  b {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 1px 6px;
+    background: $red;
+    color: #fff;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+.inst__name--stack b {
+  display: block;
+  width: fit-content;
+  margin: 0 0 3px;
+  background: none;
+  padding: 0;
+  color: #1f1f1f;
+  font-size: 0.95rem;
+  font-weight: 900;
+}
+
+.inst--brand img { height: 44px; width: auto; }
+
+.poster-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.poster-actions__print {
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-green, #2f5d50);
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 9px 22px;
+  cursor: pointer;
+
+  &:hover { background: var(--color-green, #2f5d50); color: var(--color-ivory); }
+}
+
+/* ---------- Código de conducta ---------- */
+.conduct {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+  gap: clamp(28px, 5vw, 64px);
+  margin-top: clamp(64px, 9vw, 96px);
+  padding-top: clamp(40px, 6vw, 56px);
+  border-top: 1px solid rgba(90, 62, 43, 0.16);
+}
+
+.conduct__title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  color: var(--color-earth);
+}
+
+.conduct__lead {
+  margin: 0;
+  line-height: 1.7;
+  font-size: 0.95rem;
+  color: rgba(90, 62, 43, 0.88);
+}
+
+.conduct__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 12px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(90, 62, 43, 0.14);
+
+    &:first-child { padding-top: 0; }
+  }
+
+  h3 { margin: 0 0 6px; font-size: 1.02rem; color: var(--color-earth); }
+  p { margin: 0; line-height: 1.65; font-size: 0.93rem; color: rgba(90, 62, 43, 0.85); }
+}
+
+.conduct__num {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--color-green, #2f5d50);
+}
+
+@media (max-width: 760px) {
+  .poster__report { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .poster__report-text { text-align: center; }
+  .hotline { border-left: 0; border-top: 2px solid $red; }
+  .poster__footer { grid-template-columns: 1fr; gap: 16px; }
+  .conduct { grid-template-columns: 1fr; }
+}
+
+@media print {
+  .esnna-page { padding: 0; background: #fff; }
+  .esnna-page__head, .poster-actions, .conduct { display: none; }
+  .poster { box-shadow: none; }
+}
 </style>
